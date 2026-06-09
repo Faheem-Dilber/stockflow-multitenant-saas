@@ -15,10 +15,16 @@ import OrderList from './pages/orders/OrderList';
 import OrderForm from './pages/orders/OrderForm';
 import OrderDetail from './pages/orders/OrderDetail';
 import ActivityLogs from './pages/activity/ActivityLogs';
+import NotFound from './pages/errors/NotFound';
 
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useSelector((state) => state.auth);
   if (loading) return <Spinner />;
+  const token = localStorage.getItem('token');
+
+  // Agar token hai aur getMe chal raha hai — wait karo
+  if (token && !isAuthenticated) return <Spinner />;
+
   return isAuthenticated ? (
     <MainLayout>{children}</MainLayout>
   ) : (
@@ -30,7 +36,8 @@ const App = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    if (localStorage.getItem('token')) {
+    const token = localStorage.getItem('token');
+    if (token) {
       dispatch(getMe());
     }
   }, [dispatch]);
@@ -47,11 +54,12 @@ const App = () => {
         <Route path="/customers" element={<ProtectedRoute><CustomerList /></ProtectedRoute>} />
         <Route path="/customers/new" element={<ProtectedRoute><CustomerForm /></ProtectedRoute>} />
         <Route path="/customers/:id" element={<ProtectedRoute><CustomerForm /></ProtectedRoute>} />
-        <Route path="*" element={<Navigate to="/dashboard" />} />
+        {/* <Route path="*" element={<Navigate to="/dashboard" />} /> */}
         <Route path="/orders" element={<ProtectedRoute><OrderList /></ProtectedRoute>} />
         <Route path="/orders/new" element={<ProtectedRoute><OrderForm /></ProtectedRoute>} />
         <Route path="/orders/:id" element={<ProtectedRoute><OrderDetail /></ProtectedRoute>} />
         <Route path="/activity" element={<ProtectedRoute><ActivityLogs /></ProtectedRoute>} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );

@@ -39,6 +39,7 @@ export const getMe = createAsyncThunk(
   async (_, thunkAPI) => {
     try {
       const response = await authService.getMe();
+      console.log('getMe response:', response);
       return response.user;
     } catch (error) {
       return thunkAPI.rejectWithValue('Session expired');
@@ -96,14 +97,20 @@ const authSlice = createSlice({
         state.error = action.payload;
       })
       // Get Me
+      .addCase(getMe.pending, (state) => {
+        state.loading = true;   // ✅ yeh add karo
+      })
       .addCase(getMe.fulfilled, (state, action) => {
+        state.loading = false;
         state.user = action.payload;
         state.isAuthenticated = true;
       })
       .addCase(getMe.rejected, (state) => {
+        state.loading = false;
         state.user = null;
         state.isAuthenticated = false;
       });
+      
   },
 });
 
