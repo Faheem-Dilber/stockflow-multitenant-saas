@@ -78,20 +78,28 @@ const CustomerList = () => {
                   <td className="px-6 py-4 text-gray-500">
                     {customer.address?.city || '-'}
                   </td>
-                  <td className="px-6 py-4 flex gap-2">
+                  <td className="px-6 py-4">
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => navigate(`/customers/${customer._id}/detail`)}
+                      className="px-3 py-1 bg-green-50 text-green-600 rounded-lg text-xs font-medium hover:bg-green-100 transition"
+                    >
+                      👁️ View
+                    </button>
                     <button
                       onClick={() => navigate(`/customers/${customer._id}`)}
-                      className="text-blue-600 hover:underline text-xs"
+                      className="px-3 py-1 bg-blue-50 text-blue-600 rounded-lg text-xs font-medium hover:bg-blue-100 transition"
                     >
-                      Edit
+                      ✏️ Edit
                     </button>
                     <button
                       onClick={() => handleDelete(customer._id)}
-                      className="text-red-500 hover:underline text-xs"
+                      className="px-3 py-1 bg-red-50 text-red-500 rounded-lg text-xs font-medium hover:bg-red-100 transition"
                     >
-                      Delete
+                      🗑️ Delete
                     </button>
-                  </td>
+                  </div>
+                </td>
                 </tr>
               ))
             )}

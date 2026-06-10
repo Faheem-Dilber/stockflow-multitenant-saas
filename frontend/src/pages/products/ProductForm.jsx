@@ -5,6 +5,7 @@ import { createProduct, updateProduct } from '../../store/slices/productSlice';
 import productService from '../../services/productService';
 import Input from '../../components/common/Input';
 import Button from '../../components/common/Button';
+import categories from '../../utils/categories';
 
 const ProductForm = () => {
   const { id } = useParams();
@@ -145,14 +146,27 @@ const ProductForm = () => {
           placeholder="100"
           required
         />
-        <Input
-          label="Category"
-          name="category"
-          value={formData.category}
-          onChange={handleChange}
-          placeholder="e.g. Electronics"
-          required
-        />
+
+        {/* Category dropdown */}
+        <div className="flex flex-col gap-1">
+          <label className="text-sm font-medium text-gray-700">
+            Category <span className="text-red-500">*</span>
+          </label>
+          <select
+            name="category"
+            value={formData.category}
+            onChange={handleChange}
+            required
+            className="border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="">Select a category</option>
+            {categories.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
+          </select>
+        </div>
 
         <div className="flex gap-3 mt-2">
           <Button

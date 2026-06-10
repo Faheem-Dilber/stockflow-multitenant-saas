@@ -4,6 +4,7 @@ import useProducts from '../../hooks/useProducts';
 import useDebounce from '../../hooks/useDebounce';
 import Spinner from '../../components/common/Spinner';
 import Button from '../../components/common/Button';
+import categories from '../../utils/categories';
 
 const ProductList = () => {
   const navigate = useNavigate();
@@ -45,13 +46,18 @@ const ProductList = () => {
           onChange={(e) => setSearch(e.target.value)}
           className="border rounded-lg px-3 py-2 text-sm flex-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
-        <input
-          type="text"
-          placeholder="Filter by category..."
+        <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
           className="border rounded-lg px-3 py-2 text-sm w-48 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
+        >
+          <option value="">All Categories</option>
+          {categories.map((cat) => (
+            <option key={cat} value={cat}>
+              {cat}
+            </option>
+          ))}
+        </select>
       </div>
 
       {/* Table */}

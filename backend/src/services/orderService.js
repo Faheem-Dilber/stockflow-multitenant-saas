@@ -8,23 +8,33 @@ const createOrder = async (userId, orderData) => {
   const orderItems = [];
 
   for (const item of items) {
-    const product = await Product.findOne({
-      _id: item.productId,
-      user: userId,
-    });
+    // ATOMIC OPERATION — ek hi step mein check + update
+    const product = await Product.findOneAndUpdate(
+      {
+        _id: item.productId,
+        user: userId,
+        quantity: { $gte: item.quantity }, // sirf tab update karo jab enough stock ho
+      },
+      {
+        $inc: { quantity: -item.quantity }, // atomically minus karo
+      },
+      {
+        new: true, // updated product return karo
+      }
+    );
 
+    // Agar null aaya — stock nahi tha ya product nahi mila
     if (!product) {
-      throw new Error(`Product not found`);
-    }
-
-    if (product.quantity < item.quantity) {
+      // Rollback — jo products already update ho gaye unhe wapas karo
+      for (const rolledBack of orderItems) {
+        await Product.findByIdAndUpdate(rolledBack.product, {
+          $inc: { quantity: rolledBack.quantity },
+        });
+      }
       throw new Error(
-        `Insufficient stock for ${product.name}. Available: ${product.quantity}`
+        `Insufficient stock or product not found`
       );
     }
-
-    product.quantity -= item.quantity;
-    await product.save();
 
     totalAmount += product.price * item.quantity;
 

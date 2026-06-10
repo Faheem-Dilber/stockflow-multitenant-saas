@@ -1,4 +1,5 @@
 const customerService = require('../services/customerService');
+const Order = require('../models/Order');
 
 const createCustomer = async (req, res) => {
   const customer = await customerService.createCustomer(
@@ -53,10 +54,32 @@ const deleteCustomer = async (req, res) => {
   res.status(200).json({ success: true, message: 'Customer deleted successfully' });
 };
 
+// GET /api/customers/:id/orders
+const getCustomerOrders = async (req, res) => {
+  const orders = await Order.find({
+    user: req.user._id,
+    customer: req.params.id,
+  })
+    .populate('items.product', 'name sku price')
+    .sort({ createdAt: -1 });
+
+  const totalSpent = orders.reduce(
+    (sum, order) => sum + order.totalAmount, 0
+  );
+
+  res.status(200).json({
+    success: true,
+    orders,
+    totalOrders: orders.length,
+    totalSpent,
+  });
+};
+
 module.exports = {
   createCustomer,
   getCustomers,
   getCustomer,
   updateCustomer,
   deleteCustomer,
+  getCustomerOrders,
 };

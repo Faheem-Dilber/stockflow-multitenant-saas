@@ -25,6 +25,11 @@ const customerService = {
     const response = await api.delete(`/customers/${id}`);
     return response.data;
   },
+
+  getCustomerOrders: async (id) => {
+    const response = await api.get(`/customers/${id}/orders`);
+    return response.data;
+  }
 };
 
 export default customerService;

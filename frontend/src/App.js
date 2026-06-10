@@ -16,6 +16,7 @@ import OrderForm from './pages/orders/OrderForm';
 import OrderDetail from './pages/orders/OrderDetail';
 import ActivityLogs from './pages/activity/ActivityLogs';
 import NotFound from './pages/errors/NotFound';
+import CustomerDetail from './pages/customers/CustomerDetail';
 
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useSelector((state) => state.auth);
@@ -60,6 +61,7 @@ const App = () => {
         <Route path="/orders/:id" element={<ProtectedRoute><OrderDetail /></ProtectedRoute>} />
         <Route path="/activity" element={<ProtectedRoute><ActivityLogs /></ProtectedRoute>} />
         <Route path="*" element={<NotFound />} />
+        <Route path="/customers/:id/detail" element={<ProtectedRoute><CustomerDetail /></ProtectedRoute>} />
       </Routes>
     </BrowserRouter>
   );
