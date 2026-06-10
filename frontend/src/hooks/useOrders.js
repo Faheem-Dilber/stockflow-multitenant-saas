@@ -16,7 +16,6 @@ const useOrders = (params) => {
 
     useEffect(() => {
         dispatch(fetchOrders(params));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dispatch, paramsString]);
 
   const handleCreate = (data) => dispatch(createOrder(data));

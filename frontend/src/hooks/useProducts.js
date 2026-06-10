@@ -17,7 +17,6 @@ const useProducts = (params) => {
 
     useEffect(() => {
         dispatch(fetchProducts(params));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dispatch, paramsString]);
 
   const handleCreate = (data) => dispatch(createProduct(data));

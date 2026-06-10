@@ -8,24 +8,21 @@ const createOrder = async (userId, orderData) => {
   const orderItems = [];
 
   for (const item of items) {
-    // ATOMIC OPERATION — ek hi step mein check + update
     const product = await Product.findOneAndUpdate(
       {
         _id: item.productId,
         user: userId,
-        quantity: { $gte: item.quantity }, // sirf tab update karo jab enough stock ho
+        quantity: { $gte: item.quantity }, 
       },
       {
-        $inc: { quantity: -item.quantity }, // atomically minus karo
+        $inc: { quantity: -item.quantity }, 
       },
       {
-        new: true, // updated product return karo
+        new: true, 
       }
     );
 
-    // Agar null aaya — stock nahi tha ya product nahi mila
     if (!product) {
-      // Rollback — jo products already update ho gaye unhe wapas karo
       for (const rolledBack of orderItems) {
         await Product.findByIdAndUpdate(rolledBack.product, {
           $inc: { quantity: rolledBack.quantity },

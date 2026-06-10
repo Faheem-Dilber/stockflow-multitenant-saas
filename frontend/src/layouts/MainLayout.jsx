@@ -14,7 +14,6 @@ const MainLayout = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const location = useLocation();
 
-  // Integrated Custom Hook extracting values directly
   const { user, handleLogout } = useAuth();
 
   return (

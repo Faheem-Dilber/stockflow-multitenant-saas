@@ -4,7 +4,6 @@ const Order = require('../models/Order');
 const ActivityLog = require('../models/ActivityLog');
 
 const getDashboardStats = async (userId) => {
-  // Run all queries at the same time for speed
   const [
     totalProducts,
     totalCustomers,
@@ -26,7 +25,6 @@ const getDashboardStats = async (userId) => {
       .limit(10),
   ]);
 
-  // Calculate total revenue
   const totalRevenue = orders.reduce(
     (sum, order) => sum + order.totalAmount,
     0

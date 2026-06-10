@@ -1,8 +1,6 @@
 const User = require('../models/User');
 const generateToken = require('../utils/generateToken');
 
-// @desc    Register new user
-// @route   POST /api/auth/register
 const register = async (req, res) => {
   const { name, email, password, shopName } = req.body;
 
@@ -29,8 +27,6 @@ const register = async (req, res) => {
   });
 };
 
-// @desc    Login user
-// @route   POST /api/auth/login
 const login = async (req, res) => {
   const { email, password } = req.body;
 
@@ -61,8 +57,6 @@ const login = async (req, res) => {
   });
 };
 
-// @desc    Get current logged in user
-// @route   GET /api/auth/me
 const getMe = async (req, res) => {
   res.status(200).json({
     success: true,

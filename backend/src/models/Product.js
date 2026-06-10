@@ -45,12 +45,10 @@ const productSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Virtual field - checks if stock is low
 productSchema.virtual('isLowStock').get(function () {
   return this.quantity <= this.lowStockThreshold;
 });
 
-// Make sure virtuals are included in JSON
 productSchema.set('toJSON', { virtuals: true });
 
 module.exports = mongoose.model('Product', productSchema);
